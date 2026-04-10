@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комплексний аналіз: Pro-Consulting (Google Ads & UX)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom minimal styling */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .tab-btn.active { border-bottom: 2px solid #2563eb; color: #2563eb; font-weight: 600; }
+        
+        /* Chart Container Mandatory Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 400px; }
+        }
+        
+        /* Utility classes for visual flair without SVG */
+        .stat-card { transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-2px); }
+        .bg-pattern { background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px; }
+    </style>
+</head>
+<body class="bg-pattern antialiased">
+
+    <!-- Chosen Palette: Corporate Trust (Slate, Blue, Emerald for success, Rose for alerts) -->
+    <!-- Application Structure Plan: A dashboard with tabbed navigation to separate distinct analytical areas (Ads Overview, Keyword Deep-Dive, Search Term Audit, UX/CRO Strategy). This prevents cognitive overload and allows the user to focus on one aspect of the marketing funnel at a time, moving from traffic acquisition down to conversion. -->
+    <!-- Visualization & Content Choices: 
+         1. Overview: KPIs (Text/Numbers) -> Quick status check.
+         2. Keywords: Bar Chart (Chart.js) -> Compare spend vs conversions visually. NO SVG.
+         3. Search Terms: Table/Lists -> Highlight wasted spend.
+         4. UX: Text blocks with clear headings -> Deliver strategic advice. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Header -->
+        <header class="mb-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800">Аналіз цифрового маркетингу: Pro-Consulting</h1>
+                <p class="text-slate-500 mt-2">Аудит Google Ads, аналіз семантики та стратегія CRO посадкової сторінки (2026)</p>
+            </div>
+            <div class="mt-4 md:mt-0 text-right">
+                <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 rounded-full uppercase font-semibold tracking-wide border border-blue-200">Період: Лют - Кві 2026</span>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex overflow-x-auto border-b border-slate-300 mb-6 bg-white rounded-t-lg px-4 pt-2">
+            <button class="tab-btn active px-4 py-3 text-slate-600 hover:text-blue-600 focus:outline-none whitespace-nowrap" onclick="switchTab('dashboard')">📊 Дашборд Ads</button>
+            <button class="tab-btn px-4 py-3 text-slate-600 hover:text-blue-600 focus:outline-none whitespace-nowrap" onclick="switchTab('keywords')">🔑 Ключові слова</button>
+            <button class="tab-btn px-4 py-3 text-slate-600 hover:text-blue-600 focus:outline-none whitespace-nowrap" onclick="switchTab('search-terms')">🗑️ Пошукові запити (Аудит)</button>
+            <button class="tab-btn px-4 py-3 text-slate-600 hover:text-blue-600 focus:outline-none whitespace-nowrap" onclick="switchTab('ux')">💻 UX та Конверсія (2026)</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="bg-white rounded-b-lg shadow-sm border border-slate-200 p-6">
+
+            <!-- TAB: DASHBOARD -->
+            <section id="dashboard" class="tab-content block">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Загальний огляд рекламного кабінету</h2>
+                    <p class="text-slate-600 mt-2">Цей розділ демонструє загальну ефективність акаунту. Основна проблема: низький коефіцієнт конверсії при значних витратах, що вказує на проблеми як з трафіком, так і з посадковою сторінкою.</p>
+                </div>
+
+                <!-- KPI Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="stat-card bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-slate-500 text-sm font-medium">Витрати (Вартість)</div>
+                        <div class="text-3xl font-bold text-slate-800">47 461 ₴</div>
+                    </div>
+                    <div class="stat-card bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-slate-500 text-sm font-medium">Кліки</div>
+                        <div class="text-3xl font-bold text-blue-600">2 699</div>
+                    </div>
+                    <div class="stat-card bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <div class="text-slate-500 text-sm font-medium">Конверсії</div>
+                        <div class="text-3xl font-bold text-emerald-600">47.46</div>
+                        <div class="text-xs text-slate-400 mt-1">CVR: 1.76%</div>
+                    </div>
+                    <div class="stat-card bg-rose-50 p-4 rounded-lg border border-rose-200 text-center">
+                        <div class="text-rose-600 text-sm font-medium">CPA (Вартість/Конв.)</div>
+                        <div class="text-3xl font-bold text-rose-700">~1 000 ₴</div>
+                        <div class="text-xs text-rose-500 mt-1">Висока вартість ліда</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4 text-center">Розподіл витрат: Бренд vs Не-Бренд</h3>
+                        <div class="chart-container">
+                            <canvas id="brandSplitChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-xl font-semibold mb-4 text-rose-700">🚨 Головні висновки аудиту</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-slate-700">
+                            <li><strong class="text-slate-900">Канібалізація бюджету:</strong> Кампанії з "Широкою відповідністю" (Широкое соответствие) без жорсткого контролю мінус-слів з'їдають левову частку бюджету.</li>
+                            <li><strong class="text-slate-900">Залежність від бренду:</strong> Більшість конверсій приносить брендовий трафік ("pro consulting", "проконсалтинг"). Це гарячий попит, але він не масштабується.</li>
+                            <li><strong class="text-slate-900">Холодний трафік не конвертується:</strong> Загальні запити ("аналіз ринку") дають кліки, але показник конверсії там наближається до нуля. Проблема в посадкових сторінках або релевантності оферу.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: KEYWORDS -->
+            <section id="keywords" class="tab-content hidden">
+                 <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Аналіз ключових слів</h2>
+                    <p class="text-slate-600 mt-2">Які запити витрачають бюджет? Візуалізація показує дисбаланс між витратами на широкі запити та їхньою ефективністю.</p>
+                </div>
+
+                <div class="mb-8">
+                    <div class="chart-container">
+                        <canvas id="topKeywordsChart"></canvas>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-semibold mb-4">Рекомендації по семантиці:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-2">🟢 Що залишити та масштабувати</h4>
+                        <ul class="list-none space-y-2 text-sm text-slate-700">
+                            <li>✔️ <strong>Брендові запити</strong> (Exact/Phrase match) - захист бренду працює добре.</li>
+                            <li>✔️ Запити з чітким інтентом: "замовити аналіз ринку", "вартість маркетингового дослідження".</li>
+                            <li>✔️ Вузькі нішеві запити (якщо є в планах): "аналіз ринку нерухомості київ", "дослідження ринку агро".</li>
+                        </ul>
+                    </div>
+                    <div class="bg-rose-50 p-5 rounded-lg border border-rose-100">
+                        <h4 class="font-bold text-rose-800 mb-2">🛑 Що змінити</h4>
+                        <ul class="list-none space-y-2 text-sm text-slate-700">
+                            <li>❌ Вимкнути <strong>Широку відповідність</strong> (Broad Match) для загальних слів ("аналіз ринку", "маркетинг"). Це генерує сміттєвий трафік.</li>
+                            <li>❌ Перевести ключові небрендові запити у Фразову (Phrase) та Точну (Exact) відповідність.</li>
+                            <li>❌ Розділити кампанії на "Комерційні" (замовити, послуги) та "Інформаційні" (як зробити, огляд).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: SEARCH TERMS -->
+            <section id="search-terms" class="tab-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Аудит пошукових запитів (Сміттєвий трафік)</h2>
+                    <p class="text-slate-600 mt-2">Аналіз показав величезну кількість нерелевантних запитів, за які ви платите. Це прямий наслідок використання широкої відповідності без мінус-слів.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-5 mb-6">
+                    <h3 class="font-bold text-rose-700 mb-3">Злив бюджету (Приклади з вашого звіту):</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-white p-3 rounded shadow-sm border-l-4 border-rose-500">
+                            <span class="block text-slate-500 text-xs">Англомовні/Зарубіжні</span>
+                            <strong>"marketing agency"</strong>, "how to approach a client", "quantify marketing", "marketing strategy"
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm border-l-4 border-rose-500">
+                            <span class="block text-slate-500 text-xs">Нецільові послуги</span>
+                            <strong>"макулатура"</strong>, "грецкий орех экспорт", "скільки коштує вставити зуб", "автоматизація маркетингу"
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm border-l-4 border-rose-500">
+                            <span class="block text-slate-500 text-xs">Інформаційні/Студентські</span>
+                            "види маркетингових досліджень", "як вирощувати помідори", "ідеї для бізнесу"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-5">
+                    <h3 class="font-bold text-emerald-800 mb-3">Дія (Що робити зараз):</h3>
+                    <p class="text-sm text-slate-700 mb-4">Необхідно терміново зібрати та додати масивні списки мінус-слів.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white border border-slate-300 rounded text-xs font-mono">-реферат</span>
+                        <span class="px-3 py-1 bg-white border border-slate-300 rounded text-xs font-mono">-курсова</span>
+                        <span class="px-3 py-1 bg-white border border-slate-300 rounded text-xs font-mono">-скачати</span>
+                        <span class="px-3 py-1 bg-white border border-slate-300 rounded text-xs font-mono">-how to</span>
+                        <span class="px-3 py-1 bg-white border border-slate-300 rounded text-xs font-mono">-макулатура</span>
+                        <span class="px-3 py-1 bg-white border border-slate-300 rounded text-xs font-mono">-[всі англійські слова]</span>
+                        <span class="px-3 py-1 bg-white border border-slate-300 rounded text-xs font-mono">-навчання</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: UX & CRO -->
+            <section id="ux" class="tab-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Аудит Landing Page та Воронки (Тренди 2026)</h2>
+                    <p class="text-slate-600 mt-2">Аналіз посадкової сторінки <code>/services/analiticheskoe-issledovanie-rynka</code> в контексті B2B консалтингу. Якщо реклама приводить людей, але вони не купують, проблема в сайті.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                            <span class="text-2xl mr-2">❌</span> Типові помилки сторінок консалтингу (Теперішній стан)
+                        </h3>
+                        <ul class="space-y-4 text-slate-700">
+                            <li class="bg-slate-50 p-3 rounded border-l-4 border-slate-400">
+                                <strong>Стіна тексту:</strong> Клієнти B2B у 2026 році не читають лонгріди. Вони сканують. Довгі полотна про "важливість аналізу" вбивають конверсію.
+                            </li>
+                            <li class="bg-slate-50 p-3 rounded border-l-4 border-slate-400">
+                                <strong>Абстрактні обіцянки:</strong> Фрази типу "ми покращимо ваш бізнес" не працюють. Потрібна конкретика (цифри, кейси).
+                            </li>
+                            <li class="bg-slate-50 p-3 rounded border-l-4 border-slate-400">
+                                <strong>Складний перший крок:</strong> Форма на 10 полів "Замовити послугу" відлякує.
+                            </li>
+                            <li class="bg-slate-50 p-3 rounded border-l-4 border-slate-400">
+                                <strong>Відсутність "Облич":</strong> Консалтинг — це бізнес людей. Без фото експертів немає довіри.
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                            <span class="text-2xl mr-2">🚀</span> Структура ідеальної воронки (2026)
+                        </h3>
+                        <div class="relative pl-6 border-l-2 border-blue-500 space-y-6">
+                            <div class="relative">
+                                <div class="absolute -left-[31px] bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</div>
+                                <h4 class="font-bold text-blue-900">Екран 1: Чіткий Value Proposition</h4>
+                                <p class="text-sm text-slate-600">Заголовок: "Аналіз ринку, що базується на даних, а не здогадках. Рішення для [Ніша] за 14 днів."<br>Кнопка: "Обговорити задачу (Zoom 15 хв)"</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[31px] bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</div>
+                                <h4 class="font-bold text-blue-900">Екран 2: Що ви отримаєте (Артефакти)</h4>
+                                <p class="text-sm text-slate-600">Не пишіть "ми проведемо дослідження". Покажіть візуальний приклад звіту, дашборду. "Ви отримаєте PDF на 50 сторінок + інтерактивний дашборд".</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[31px] bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</div>
+                                <h4 class="font-bold text-blue-900">Екран 3: Кейси (До/Після)</h4>
+                                <p class="text-sm text-slate-600">Формат: Проблема клієнта -> Наше рішення -> Результат у $ або %. Додайте логотипи клієнтів.</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[31px] bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">4</div>
+                                <h4 class="font-bold text-blue-900">Екран 4: Lead Magnet (Мікро-конверсія)</h4>
+                                <p class="text-sm text-slate-600">Замість "Замовити послугу" дайте "Завантажити приклад дослідження ринку рітейлу 2026" в обмін на email/телефон.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-900 text-white rounded-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">🏆 Приклади сайтів з ТОП-воронкою у B2B</h3>
+                    <p class="mb-4 text-blue-200 text-sm">Оскільки конкретні сайти змінюються, ось архітектура лідерів ринку консалтингу та B2B послуг (на які варто орієнтуватися в UA/СНД просторі):</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-blue-800 p-4 rounded">
+                            <h4 class="font-bold text-blue-100">Тип 1: Продуктовий підхід (напр. Netpeak)</h4>
+                            <p class="text-sm text-blue-300 mt-2">Консалтинг упаковується як зрозумілий продукт. Чіткі тарифи, зрозумілий набір послуг у пакеті, потужний блог для генерації експертного трафіку, агресивний збір лідів через безкоштовні аудити.</p>
+                        </div>
+                        <div class="bg-blue-800 p-4 rounded">
+                            <h4 class="font-bold text-blue-100">Тип 2: Бутикова експертність (McKinsey style mini)</h4>
+                            <p class="text-sm text-blue-300 mt-2">Мінімалізм. Акцент на особистостях партнерів. Замість кнопок "купити" - інтеграція віджету Calendly для "стратегічної сесії". Багато візуалізованої аналітики прямо на сторінці послуги.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            // Show selected content
+            document.getElementById(tabId).classList.remove('hidden');
+            // Add active class to clicked button
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- Chart.js Data & Logic ---
+        // Colors from palette
+        const colors = {
+            brand: '#3b82f6', // blue-500
+            nonBrand: '#94a3b8', // slate-400
+            conv: '#10b981', // emerald-500
+            cost: '#f43f5e'  // rose-500
+        };
+
+        // Chart 1: Brand vs Non-Brand Split
+        // Data derived from aggregating the provided text dump
+        const ctxBrand = document.getElementById('brandSplitChart').getContext('2d');
+        new Chart(ctxBrand, {
+            type: 'doughnut',
+            data: {
+                labels: ['Брендові кампанії (Висока конв.)', 'Загальні кампанії (Низька конв.)'],
+                datasets: [{
+                    data: [35, 65], // Approximate split based on cost in dump
+                    backgroundColor: [colors.brand, colors.nonBrand],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ~' + context.raw + '% витрат';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Top Keywords by Cost vs Conversions
+        // Data manually extracted/estimated from the prompt's table
+        const ctxKeywords = document.getElementById('topKeywordsChart').getContext('2d');
+        new Chart(ctxKeywords, {
+            type: 'bar',
+            data: {
+                labels: [
+                    ['маркетингове', 'дослідження ринку'], 
+                    'pro-consulting', 
+                    ['дослідження', 'ринку'], 
+                    'аналіз ринку', 
+                    'проконсалтинг',
+                    ['аналітика', 'ринку']
+                ],
+                datasets: [
+                    {
+                        label: 'Витрати (Ум. од.)',
+                        data: [1514, 554, 408, 230, 127, 192], // Approx costs from dump
+                        backgroundColor: colors.cost,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Конверсії',
+                        data: [9, 22, 2, 7, 1, 0], // Approx conversions
+                        backgroundColor: colors.conv,
+                        type: 'line',
+                        borderWidth: 3,
+                        borderColor: colors.conv,
+                        tension: 0.1,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    title: { display: true, text: 'ТОП Запити: Витрати vs Конверсії' }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Витрати' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Кількість конверсій' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
